@@ -5,9 +5,7 @@ const path = require("path");
 autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
 
-// Dominio de Majuflex aún no definido: .invalid nunca resuelve, así la app cae a offline.html en
-// vez de abrir otro sistema. Reemplazar por el dominio real antes de generar el instalador.
-const LOGIN_URL = "https://majuflex.invalid/#/login";
+const LOGIN_URL = "https://www.majuflex-sac.com/#/login";
 // La app suele quedar abierta toda la jornada: sin re-chequeo solo se
 // enteraría de una versión nueva al reiniciar.
 const INTERVALO_CHEQUEO_MS = 4 * 60 * 60 * 1000;
