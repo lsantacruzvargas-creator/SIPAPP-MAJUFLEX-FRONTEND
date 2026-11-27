@@ -44,7 +44,7 @@ export default function Login() {
           <img src={`${import.meta.env.BASE_URL}assets/logos/logos-majuflex.png`} alt="Majuflex"
             style={{ backgroundColor: "#fff" }} className="h-24 w-auto rounded-lg object-contain" />
           <p className="font-bold text-gray-800">
-            SIP App <span className="text-xs font-normal text-gray-400">v{APP_VERSION}</span>
+            SIP App Majuflex <span className="text-xs font-normal text-gray-400">v{APP_VERSION}</span>
           </p>
         </div>
 

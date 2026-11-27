@@ -9,9 +9,9 @@ import PanelNotificaciones from "./PanelNotificaciones";
 const ROL_LABEL = { admin: "Admin", tecnico: "Técnico", tecnico_prueba: "Técnico de Prueba", tecnico_intervencion: "Técnico de Intervención", almacenero: "Almacenero", asistente: "Administración", supervisor: "Supervisor", jefatura: "Jefatura", facturacion: "Facturación", planner: "Planner", coordinadora: "Coordinadora" };
 
 const TEMAS = [
-  { id: "claro",  icon: "☀️", title: "Tema claro" },
+  { id: "claro", icon: "☀️", title: "Tema claro" },
   { id: "oscuro", icon: "🌙", title: "Tema oscuro" },
-  { id: "sepia",  icon: "📜", title: "Tema sepia" },
+  { id: "sepia", icon: "📜", title: "Tema sepia" },
 ];
 
 // Íconos de línea, 20x20, mismo estilo que la campana/logout ya usados en el
@@ -81,11 +81,11 @@ const Tooltip = ({ children }) => (
 );
 
 export default function Sidebar() {
-  const navigate  = useNavigate();
-  const location  = useLocation();
-  const usuario   = getUsuario();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const usuario = getUsuario();
   const { colapsado, setColapsado } = useSidebar();
-  const [abierto, setAbierto]   = useState(false); // drawer móvil
+  const [abierto, setAbierto] = useState(false); // drawer móvil
   const [tema, setTema] = useState(() => localStorage.getItem("tema") || "claro");
 
   useEffect(() => {
@@ -97,17 +97,17 @@ export default function Sidebar() {
 
   const esActivo = (path) => location.pathname.startsWith(path);
 
-  const esTecnico    = ["tecnico", "tecnico_prueba", "tecnico_intervencion"].includes(usuario?.rol);
+  const esTecnico = ["tecnico", "tecnico_prueba", "tecnico_intervencion"].includes(usuario?.rol);
   const esAlmacenero = usuario?.rol === "almacenero";
-  const esAdmin      = usuario?.rol === "admin";
+  const esAdmin = usuario?.rol === "admin";
   const esSupervisor = usuario?.rol === "supervisor";
-  const esJefatura   = usuario?.rol === "jefatura";
+  const esJefatura = usuario?.rol === "jefatura";
   const esFacturacion = usuario?.rol === "facturacion";
-  const esPlanner    = usuario?.rol === "planner";
-  const esComercial  = ["admin", "asistente"].includes(usuario?.rol);
+  const esPlanner = usuario?.rol === "planner";
+  const esComercial = ["admin", "asistente"].includes(usuario?.rol);
   const esCoordinadora = usuario?.rol === "coordinadora";
-  const esAsistente  = usuario?.rol === "asistente";
-  const esVendedor   = usuario?.rol === "vendedor";
+  const esAsistente = usuario?.rol === "asistente";
+  const esVendedor = usuario?.rol === "vendedor";
 
   const ir = (path) => { navigate(path); setAbierto(false); };
   const inicial = usuario?.nombre?.charAt(0)?.toUpperCase() || "?";
@@ -182,8 +182,7 @@ export default function Sidebar() {
   ];
 
   const itemCls = (activo) =>
-    `group relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-      activo ? "bg-blue-600 text-white shadow-sm" : "text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+    `group relative w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activo ? "bg-blue-600 text-white shadow-sm" : "text-gray-500 hover:bg-gray-100 hover:text-gray-800"
     }`;
 
   return (
@@ -194,6 +193,7 @@ export default function Sidebar() {
           onClick={() => ir(esTecnico || esPlanner ? "/ordenes-trabajo" : esAlmacenero ? "/almacen" : esFacturacion ? "/facturas" : "/dashboard")}>
           <img src={`${import.meta.env.BASE_URL}assets/logos/logos-majuflex.png`} alt="Majuflex"
             style={{ backgroundColor: "#fff" }} className="h-11 w-auto rounded-md object-contain shrink-0" />
+          <span className="font-bold text-gray-800 text-base tracking-tight">Majuflex</span>
         </div>
         <button onClick={() => setAbierto(true)} className="p-2 text-gray-500 hover:text-gray-800">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -208,9 +208,8 @@ export default function Sidebar() {
       )}
 
       {/* Sidebar: drawer fijo en móvil, columna fija en desktop */}
-      <aside className={`fixed inset-y-0 left-0 z-40 bg-white border-r border-gray-200 flex flex-col transition-all duration-200 ${
-        colapsado ? "w-60 md:w-[72px]" : "w-60"
-      } ${abierto ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
+      <aside className={`fixed inset-y-0 left-0 z-40 bg-white border-r border-gray-200 flex flex-col transition-all duration-200 ${colapsado ? "w-60 md:w-[72px]" : "w-60"
+        } ${abierto ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}>
 
         {/* Botón flotante de colapso (solo desktop) */}
         <button
@@ -224,9 +223,8 @@ export default function Sidebar() {
         {/* Bloque 1: logo */}
         <div
           onClick={() => ir(esTecnico || esPlanner ? "/ordenes-trabajo" : esAlmacenero ? "/almacen" : esFacturacion ? "/facturas" : "/dashboard")}
-          className={`h-16 shrink-0 flex items-center border-b border-gray-100 cursor-pointer gap-2.5 ${
-            colapsado ? "px-4 md:px-0 md:justify-center" : "px-4"
-          }`}
+          className={`h-16 shrink-0 flex items-center border-b border-gray-100 cursor-pointer gap-2.5 ${colapsado ? "px-4 md:px-0 md:justify-center" : "px-4"
+            }`}
         >
           <img src={`${import.meta.env.BASE_URL}assets/logos/logos-majuflex.png`} alt="Majuflex"
             style={{ backgroundColor: "#fff" }}
@@ -252,9 +250,8 @@ export default function Sidebar() {
                 key={t.id}
                 onClick={() => setTema(t.id)}
                 title={t.title}
-                className={`w-7 h-7 rounded-md text-sm flex items-center justify-center transition-colors ${
-                  tema === t.id ? "bg-white shadow-sm" : "opacity-50 hover:opacity-80"
-                }`}
+                className={`w-7 h-7 rounded-md text-sm flex items-center justify-center transition-colors ${tema === t.id ? "bg-white shadow-sm" : "opacity-50 hover:opacity-80"
+                  }`}
               >
                 {t.icon}
               </button>
