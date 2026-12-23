@@ -1,29 +1,37 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { HashRouter } from "react-router-dom";
-import "./index.css";
-import App from "./App.jsx";
+// Una sola dirección sirve dos cosas:
+//   /          → web pública de Majuflex (HTML ya generado en el build)
+//   /#/login   → sistema SIPAPP (lo que abre Electron)
+// index.html decide cuál toca antes de pintar y lo deja en window.__SISTEMA__.
+const raiz = document.getElementById("root");
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
-  </StrictMode>
-);
+function prepararSistema() {
+  document.getElementById("css-sitio")?.remove();
+  raiz.replaceChildren();
+  document.title = "SIPAPP Majuflex";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#111827");
+  const manifiesto = document.createElement("link");
+  manifiesto.rel = "manifest";
+  manifiesto.href = "/manifest.json";
+  const robots = document.createElement("meta");
+  robots.name = "robots";
+  robots.content = "noindex";
+  document.head.append(manifiesto, robots);
+}
 
-// La rueda del mouse sobre un input numérico enfocado cambia su valor (montos,
-// cantidades) sin que el usuario lo note. Se resuelve una vez para toda la app
-// en vez de un onWheel por input: perder el foco anula ese cambio.
-document.addEventListener("wheel", (e) => {
-  const el = document.activeElement;
-  if (el === e.target && el.tagName === "INPUT" && el.type === "number") el.blur();
-}, { passive: true, capture: true });
-
-// Requisito de Chrome/Android para considerar el sitio instalable como app
-// (ver public/sw.js) — no aplica dentro del wrapper de Electron.
-if ("serviceWorker" in navigator && !navigator.userAgent.toLowerCase().includes("electron")) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+if (window.__SISTEMA__) {
+  import("./erp.jsx").then(({ iniciarErp }) => {
+    prepararSistema();
+    iniciarErp(raiz);
+    document.documentElement.classList.remove("sistema");
   });
+} else {
+  // Pasar de la web al sistema solo cambia el "#": hay que recargar.
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash.startsWith("#/")) window.location.reload();
+  });
+  // En producción la página ya viene escrita; React solo se usa en `npm run dev`.
+  const lista = raiz.childElementCount
+    ? Promise.resolve()
+    : import("./sitio/desarrollo.jsx").then((m) => m.pintar(raiz));
+  lista.then(() => import("./sitio/interaccion.js")).then((m) => m.montar(raiz));
 }

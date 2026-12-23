@@ -33,7 +33,7 @@ function createWindow() {
   });
 
   const isDev = !app.isPackaged;
-  const startUrl = isDev ? "http://localhost:5173" : LOGIN_URL;
+  const startUrl = isDev ? "http://localhost:5173/#/login" : LOGIN_URL;
 
   // offline.html existía en el proyecto pero nunca se cargaba desde acá — si
   // el servidor no respondía (o, en producción, si LOGIN_URL todavía no

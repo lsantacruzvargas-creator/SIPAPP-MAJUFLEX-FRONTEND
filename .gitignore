@@ -4,3 +4,4 @@ dist-electron/
 dist/
 node_modules/
 informes-templates-BACKUP-original/
+dist-ssr/

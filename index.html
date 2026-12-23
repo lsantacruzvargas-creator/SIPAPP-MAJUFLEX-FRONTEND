@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/logos/majuflex_icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#111827" />
-    <link rel="apple-touch-icon" href="/assets/logos/majuflex_icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SIPAPP Majuflex</title>
+    <script>
+      // Sistema o web pública. Electron y la app instalada siempre van al sistema.
+      (function () {
+        var h = location.hash, d = document.documentElement;
+        var app = /electron/i.test(navigator.userAgent) || matchMedia("(display-mode: standalone)").matches;
+        if (app && location.pathname === "/" && h.indexOf("#/") !== 0) {
+          history.replaceState(null, "", "/#/login");
+          h = "#/login";
+        }
+        window.__SISTEMA__ = location.pathname === "/" && h.indexOf("#/") === 0;
+        d.classList.add(window.__SISTEMA__ ? "sistema" : "js");
+      })();
+    </script>
+    <style>.sistema body{visibility:hidden}</style>
+    <link rel="icon" type="image/png" href="/assets/logos/majuflex_icon.png" />
+    <link rel="apple-touch-icon" href="/assets/logos/majuflex_icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <!--cabecera--><title>Majuflex | Mangueras y juntas flexibles de caucho</title><!--/cabecera-->
   </head>
   <body>
     <div id="root"></div>
