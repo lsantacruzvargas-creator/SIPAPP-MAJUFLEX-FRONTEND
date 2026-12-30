@@ -1,4 +1,4 @@
-import { CONTACTO, MAPA, PARA_COTIZAR, PROCESO, PRODUCTOS, SECTORES, USOS, whatsapp } from "./datos.js";
+import { COMPUESTOS, CONTACTO, HISTORIA, MAPA, PARA_COTIZAR, PROCESO, PRODUCTOS, SECTORES, USOS, whatsapp } from "./datos.js";
 import { Brida, Corte, Flecha, Foto, IcoWhatsapp } from "./piezas.jsx";
 import Sitio, { Enlace } from "./Sitio.jsx";
 
@@ -15,7 +15,7 @@ function Anatomia() {
     <section className="anatomia" data-tipo="antiestatica">
       <div className="anatomia-texto">
         <h2>Lo que lleva por dentro</h2>
-        <p>El tipo de trabajo define las capas. Elige uno y mira qué cambia.</p>
+        <p>El tipo de trabajo define las capas. Elige uno y mira qué cambia, o lee la <a href="/guia-de-mangueras/">guía para elegir manguera</a>.</p>
       </div>
       <Corte />
       <div className="tipos">
@@ -164,12 +164,21 @@ function Migas({ pasos }) {
   return <nav className="migas" aria-label="Ruta"><a href="/">Inicio</a>{pasos.map(([t, r]) => r ? <a key={t} href={r}>{t}</a> : <span key={t} aria-current="page">{t}</span>)}</nav>;
 }
 
+function Preguntas({ lista }) {
+  return (
+    <section className="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div>{lista.map(([q, a]) => <div key={q}><h3>{q}</h3><p>{a}</p></div>)}</div>
+    </section>
+  );
+}
+
 function ParaCotizar({ mensaje }) {
   return (
     <section className="cotizar">
       <div>
         <h2>Para cotizar más rápido</h2>
-        <p>Con estos datos te respondemos con la pieza correcta. Si te falta alguno, escríbenos igual.</p>
+        <p>Con estos datos te respondemos con la pieza correcta. Si te falta alguno, escríbenos igual o revisa la <a href="/guia-de-mangueras/">guía para elegir manguera</a>.</p>
         <a className="boton" href={whatsapp(mensaje)} target="_blank" rel="noopener"><IcoWhatsapp />Enviar mis datos</a>
       </div>
       <dl>{PARA_COTIZAR.map(([t, x]) => <div key={t}><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
@@ -202,6 +211,7 @@ export function Producto({ p }) {
         </section>
       )}
       {p.anatomia && <><Anatomia /><ListaUsos /><Medidor /></>}
+      {p.preguntas && <Preguntas lista={p.preguntas} />}
       {!p.anatomia && <ParaCotizar mensaje={mensaje} />}
       <section className="otros">
         <h2>También fabricamos</h2>
@@ -237,11 +247,63 @@ export function Uso({ u }) {
           <div><dt>Extremos</dt><dd>Lisos, con niples o con bridas ANSI 150</dd></div>
         </dl>
       </section>
+      <Preguntas lista={u.preguntas} />
       <ParaCotizar mensaje={mensaje} />
       <section className="mas-usos">
         <h2>Mangueras para otros trabajos</h2>
         <ul>{USOS.filter((o) => o !== u).map((o) => <li key={o.slug}><a href={`/mangueras-para/${o.slug}/`}>{o.nombre}<Flecha /></a></li>)}</ul>
       </section>
+    </Sitio>
+  );
+}
+
+export function Guia() {
+  const mensaje = "Hola Majuflex, leí la guía y quisiera ayuda para elegir una manguera.";
+  return (
+    <Sitio ruta="/guia-de-mangueras/" mensaje={mensaje}>
+      <section className="ficha">
+        <div className="ficha-texto">
+          <Migas pasos={[["Guía de mangueras"]]} />
+          <h1>Cómo elegir una manguera industrial de caucho</h1>
+          <p className="intro">Una manguera se define por cinco datos: qué va a conducir, a qué temperatura y presión, si empuja o aspira, sus medidas y cómo se conecta.</p>
+        </div>
+        <Brida n="manguera-extremo-liso" alt="Manguera de caucho con las capas de refuerzo textil visibles en el corte" prioridad tam="(min-width: 900px) 900px, 140vw" foco="66% 60%" />
+      </section>
+      <article className="guia">
+        <h2>1. Qué va a pasar por dentro</h2>
+        <p>Es lo primero, porque decide el caucho del tubo interior. Un caucho que resiste muy bien la arena puede arruinarse con gasolina. Esta tabla sirve de orientación:</p>
+        <div className="guia-tabla" tabIndex="0" role="region" aria-label="Tabla de compuestos de caucho">
+          <table>
+            <thead><tr><th scope="col">Compuesto</th><th scope="col">Rinde bien con</th><th scope="col">Evitar con</th></tr></thead>
+            <tbody>{COMPUESTOS.map(([c, si, no]) => <tr key={c}><th scope="row">{c}</th><td>{si}</td><td>{no}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p className="aviso">Es una guía general, no una tabla de resistencia química. Para ácidos, solventes y alimentos, el compuesto se confirma siempre con el producto exacto, su concentración y su temperatura.</p>
+        <p>Mira los detalles según tu trabajo:</p>
+        <ul className="guia-usos">{USOS.map((u) => <li key={u.slug}><a href={`/mangueras-para/${u.slug}/`}>{u.nombre}</a></li>)}</ul>
+
+        <h2>2. Temperatura y presión</h2>
+        <p>Anota la presión de trabajo en psi y también los picos, por ejemplo al arrancar la bomba o cerrar una válvula. La temperatura importa tanto como la presión: el caucho caliente resiste menos.</p>
+
+        <h2>3. Descarga, succión o antiestática</h2>
+        <p>Si la bomba empuja, necesitas descarga: refuerzo textil calculado para esa presión. Si aspira, necesitas succión: una espiral de alambre acerado evita que la manguera se aplaste. Con combustibles o polvos que acumulan carga se usa la antiestática, que suma alambre de cobre y debe conectarse a tierra.</p>
+
+        <h2>4. Cómo medirla</h2>
+        <ul className="puntos">
+          <li><strong>Diámetro interior:</strong> mide el hueco, no la cubierta. Fabricamos de 1″ a 24″.</li>
+          <li><strong>Largo:</strong> de cara a cara de las bridas, o de punta a punta si los extremos son lisos. Llegamos a 26 metros.</li>
+          <li><strong>Curva:</strong> si la manguera va doblada, indica el radio. En curvas cerradas conviene un <a href="/codos-de-caucho/">codo de caucho</a>.</li>
+          <li><strong>Diámetro exterior:</strong> solo si debe encajar en un equipo. En ese caso se <a href="/rectificado-de-mangueras/">rectifica</a>.</li>
+        </ul>
+
+        <h2>5. Cómo se conecta</h2>
+        <p>Puede terminar lisa, con niple o con brida. Las <a href="/conexiones-para-mangueras/">bridas ANSI 150 y los niples</a> se vulcanizan junto con la manguera. Si la línea vibra al lado de una bomba, quizá lo que necesitas es una <a href="/juntas-flexibles/">junta flexible</a>.</p>
+
+        <h2>Cuándo cambiar una manguera</h2>
+        <p>Retírala si ves burbujas o bultos, cortes que dejan el refuerzo a la vista, zonas aplastadas, fugas junto a la brida o la cubierta cuarteada. Antes de botarla, tómale una foto: el lugar del desgaste ayuda a fabricar una que dure más.</p>
+      </article>
+      <Medidor />
+      <ParaCotizar mensaje={mensaje} />
     </Sitio>
   );
 }
@@ -273,6 +335,10 @@ export function Nosotros() {
           <p>Si eres distribuidor, pregúntanos por precios al por mayor.</p>
           <a className="boton" href={whatsapp("Hola Majuflex, soy distribuidor y quisiera información de precios al por mayor.")} target="_blank" rel="noopener"><IcoWhatsapp />Consultar como distribuidor</a>
         </div>
+      </section>
+      <section className="historia">
+        <h2>Cómo creció la planta</h2>
+        <ol>{HISTORIA.map(([a, x]) => <li key={a}><strong>{a}</strong><p>{x}</p></li>)}</ol>
       </section>
       <section className="sectores-lista"><h2>Sectores que atendemos</h2><ul>{SECTORES.map((s) => <li key={s}>{s}</li>)}</ul></section>
     </Sitio>

@@ -19,6 +19,7 @@ export default function Sitio({ ruta, mensaje = MENSAJE, children }) {
               <ul>{USOS.map((u) => <li key={u.slug}><a href={`/mangueras-para/${u.slug}/`} aria-current={activo(`/mangueras-para/${u.slug}/`)}>Para {u.nombre.toLowerCase()}</a></li>)}</ul>
             </div>
           </div>
+          <a href="/guia-de-mangueras/" aria-current={activo("/guia-de-mangueras/")}>Guía</a>
           <a href="/nosotros/" aria-current={activo("/nosotros/")}>Nosotros</a>
           <a href="/contacto/" aria-current={activo("/contacto/")}>Contacto</a>
           <a className="boton" href={whatsapp(mensaje)} target="_blank" rel="noopener"><IcoWhatsapp />Cotizar</a>
@@ -33,7 +34,7 @@ export default function Sitio({ ruta, mensaje = MENSAJE, children }) {
         <div className="pie-datos">
           <div>
             <img src="/sitio/logo-blanco.svg" width="262" height="66" alt="Majuflex S.A.C." loading="lazy" />
-            <p>{CONTACTO.razonSocial}<br />RUC {CONTACTO.ruc}<br />Parte del Grupo Lexacaucho</p>
+            <p>{CONTACTO.razonSocial}<br />RUC {CONTACTO.ruc}<br />Parte del <a href="https://lexacaucho.com/" target="_blank" rel="noopener">Grupo Lexacaucho</a></p>
           </div>
           <div>
             <h2>Productos</h2>
@@ -41,7 +42,7 @@ export default function Sitio({ ruta, mensaje = MENSAJE, children }) {
           </div>
           <div>
             <h2>Mangueras para</h2>
-            <ul>{USOS.map((u) => <li key={u.slug}><a href={`/mangueras-para/${u.slug}/`}>{u.nombre}</a></li>)}</ul>
+            <ul>{USOS.map((u) => <li key={u.slug}><a href={`/mangueras-para/${u.slug}/`}>{u.nombre}</a></li>)}<li><a href="/guia-de-mangueras/">Guía para elegir manguera</a></li></ul>
           </div>
           <address>
             <h2>Contacto</h2>

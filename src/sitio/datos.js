@@ -2,6 +2,10 @@
 // las publicaciones de su página de Facebook: antes de agregar una medida,
 // norma o material nuevo, confirmarlo con la empresa.
 
+// Fecha de la última revisión del contenido (va al sitemap). Actualizarla solo
+// cuando cambien los textos: Google la ignora si no es real.
+export const ACTUALIZADO = "2026-12-30";
+
 export const SITIO = "https://www.majuflex-sac.com";
 
 // Único lugar donde se cambian teléfonos, correo y dirección.
@@ -45,7 +49,7 @@ export const PRODUCTOS = [
     seoTexto: "Fabricamos mangueras industriales de caucho de 1″ a 24″ y hasta 26 m, para descarga, succión y antiestáticas. Con bridas y a medida, en Lima.",
     intro: "Las armamos sobre un mandril rígido de metal. Durante el vulcanizado, el caucho y sus refuerzos toman la forma y las propiedades que pide cada trabajo.",
     parrafos: [
-      "Al fabricarse una por una, el diámetro, el largo y los extremos se definen contigo. Sirven para trasladar fluidos, vapor, concreto, relaves (slurry), hidrocarburos, gases, refrigerantes, aire, agregados calcáreos, alimentos y químicos, entre otros.",
+      "Vulcanizamos en autoclaves propias de hasta 26 metros. Al fabricarse una por una, el diámetro, el largo y los extremos se definen contigo. Sirven para trasladar fluidos, vapor, concreto, relaves (slurry), hidrocarburos, gases, refrigerantes, aire, agregados calcáreos, alimentos y químicos, entre otros.",
       "Resisten el desgaste, la abrasión y los agentes externos. También las hacemos con diseño y logotipo personalizados.",
     ],
     ficha: [
@@ -63,6 +67,11 @@ export const PRODUCTOS = [
       ["logo-vulcanizado", "Logotipo vulcanizado sobre la cubierta de una manguera"],
     ],
     anatomia: true,
+    preguntas: [
+      ["¿Se puede reforzar una zona de la manguera?", "Sí. Hacemos mangueras especiales con refuerzo adicional en las zonas de mayor impacto. Cuéntanos dónde se te gastan hoy."],
+      ["¿Qué diferencia hay entre descarga y succión?", "La de descarga lleva refuerzo textil para soportar la presión. La de succión suma una espiral de alambre acerado que evita que se aplaste cuando la bomba aspira."],
+      ["¿Cuándo hace falta una antiestática?", "Cuando el fluido o el polvo pueden acumular carga eléctrica, como los combustibles. Lleva alambre de cobre, que debe quedar conectado a tierra en la instalación."],
+    ],
   },
   {
     slug: "juntas-flexibles",
@@ -70,7 +79,7 @@ export const PRODUCTOS = [
     corto: "Absorben vibración, ruido y dilatación entre tuberías, bombas y válvulas.",
     foto: "junta-de-expansion-bridas",
     alt: "Junta flexible de caucho con bridas pintadas de verde",
-    titulo: "Juntas flexibles de caucho",
+    titulo: "Juntas flexibles y de expansión de caucho",
     seoTitulo: "Juntas flexibles y de expansión de caucho en Lima, Perú",
     seoTexto: "Juntas flexibles de caucho con bridas o extremos roscados NPT y BSP. Absorben vibración, ruido y dilatación térmica en tuberías. Fabricadas en Lima.",
     intro: "Van entre la tubería y los equipos que se mueven: compresores, bombas, turbinas y válvulas. Absorben la dilatación térmica y la vibración mecánica del sistema.",
@@ -91,6 +100,11 @@ export const PRODUCTOS = [
       ["fuelles-de-caucho", "Fuelles de caucho de varias ondas"],
       ["juntas-flexibles-grandes", "Juntas flexibles de gran diámetro con brida de caucho"],
       ["juntas-con-bridas", "Juntas esféricas con bridas metálicas"],
+    ],
+    preguntas: [
+      ["¿Junta flexible y junta de expansión son lo mismo?", "En tuberías se usan los dos nombres para la misma pieza: un cuerpo de caucho que absorbe movimiento, dilatación y vibración."],
+      ["¿Dónde se instala?", "Entre la tubería y el equipo que vibra o se mueve: bombas, compresores, turbinas y válvulas."],
+      ["¿Qué datos necesitan para cotizarla?", "Diámetro, distancia entre bridas, tipo de extremo, fluido, temperatura y presión de trabajo. Si vas a reemplazar una, mándanos una foto con sus medidas."],
     ],
   },
   {
@@ -115,6 +129,10 @@ export const PRODUCTOS = [
     galeria: [
       ["codos-de-caucho-refuerzo", "Codos de caucho con el refuerzo textil visible en el corte"],
       ["mangueras-extruidas", "Piezas curvas de caucho apiladas"],
+    ],
+    preguntas: [
+      ["¿Por qué cambiar un codo metálico por uno de caucho?", "En la curva el material golpea la pared. El caucho resiste esa abrasión, amortigua el ruido y absorbe la vibración de la línea."],
+      ["¿Qué medidas debo enviar?", "Ángulo, diámetro interior, largo de cada tramo recto, fluido y temperatura. Un plano o una foto con cotas también sirve."],
     ],
   },
   {
@@ -141,6 +159,10 @@ export const PRODUCTOS = [
       ["niples-con-brida", "Niples metálicos con brida"],
       ["mecanizado-de-brida", "Mecanizado de una brida en el torno"],
       ["mangueras-con-bridas", "Mangueras terminadas con bridas en ambos extremos"],
+    ],
+    preguntas: [
+      ["¿Qué ventaja tiene vulcanizar la conexión?", "La brida o el niple se une al caucho durante la fabricación. Recibes una sola pieza, sin abrazaderas que ajustar."],
+      ["¿Fabrican la conexión según plano?", "Sí. Trabajamos con la metalmecánica del Grupo Lexacaucho, así que podemos partir de un plano o de una muestra."],
     ],
   },
   {
@@ -212,6 +234,10 @@ export const PRODUCTOS = [
       ["Referencia", "Según plano o medida solicitada"],
     ],
     galeria: [],
+    preguntas: [
+      ["¿Para qué sirve en una bomba peristáltica?", "Los rodillos o zapatas comprimen la manguera en cada vuelta. Con un diámetro exterior preciso, la manguera encaja y trabaja pareja."],
+      ["¿Qué datos necesitan?", "El diámetro exterior final, el diámetro interior, el largo y la marca o el plano de la bomba."],
+    ],
   },
 ];
 
@@ -227,18 +253,27 @@ export const USOS = [
     texto: "Conducción exclusiva de agua, en descarga o succión, para cualquier sector productivo. También para agua caliente y vapor.",
     lista: ["Agua", "Agua caliente y vapor", "Agua para cisternas", "Agua para embarcaciones pesqueras"],
     modo: "Descarga y succión",
+    preguntas: [
+      ["¿Qué manguera necesito para una cisterna?", "Si la bomba aspira, una de succión con espiral de alambre acerado. Si el agua solo sale a presión, basta una de descarga con refuerzo textil."],
+      ["¿La misma manguera sirve para vapor?", "No lo des por hecho. El agua caliente y el vapor piden otro compuesto de caucho, así que indícanos la temperatura y la presión de trabajo."],
+    ],
   },
   {
     slug: "abrasivos",
     nombre: "Relaves y abrasivos",
     titulo: "Mangueras para relaves, lodos y materiales abrasivos",
-    seoTitulo: "Mangueras para relaves mineros (slurry) y abrasivos | Perú",
-    seoTexto: "Mangueras de caucho para relaves mineros, lodos, concreto, cemento y arenado. Resistentes a la abrasión, con bridas y a medida. Fabricadas en Perú.",
+    seoTitulo: "Mangueras para relaves, slurry y pulpa mineral | Perú",
+    seoTexto: "Mangueras de caucho para relaves mineros, pulpa mineral, lodos, concreto y arenado. De 1″ a 24″, con bridas y a medida. Fabricadas en Perú.",
     foto: "bombeo-mina",
     alt: "Mangueras de caucho para bombeo en una operación minera",
-    texto: "Para minería, transportan minerales, metales y relaves. En metalurgia se usan en arenado y granallado; en construcción, para bombear lodos, concreto y cemento. También sirven con abrasivos no corrosivos, como virutas de metal o polvo de vidrio.",
+    texto: "Para minería, transportan minerales, metales, pulpa y relaves (slurry). En metalurgia se usan en arenado y granallado; en construcción, para bombear lodos, concreto y cemento. También sirven con abrasivos no corrosivos, como virutas de metal o polvo de vidrio.",
     lista: ["Relaves mineros (slurry)", "Lodos", "Concreto", "Cemento en polvo y seco", "Arenado"],
     modo: "Descarga y succión; solo descarga para cemento",
+    preguntas: [
+      ["¿Relave, slurry y pulpa mineral piden la misma manguera?", "Los tres son sólidos arrastrados por agua, y en todos manda la abrasión. Cambian el tamaño de partícula y la concentración: con esos datos definimos el caucho y el espesor."],
+      ["¿Pueden reforzar donde más se desgasta?", "Sí. Fabricamos mangueras con refuerzo adicional en las zonas de mayor impacto, y también codos de caucho para las curvas."],
+      ["¿Vienen con bridas?", "Sí. Vulcanizamos bridas ANSI 150 o niples en uno o ambos extremos, y también armamos mangueras con brida partida."],
+    ],
   },
   {
     slug: "hidrocarburos",
@@ -251,6 +286,10 @@ export const USOS = [
     texto: "Descarga y succión de hidrocarburos y derivados del petróleo: naftas, aeronaftas, gas-oil, fuel-oil, kerosene y grasas.",
     lista: ["Petróleo", "Gasolina y aceites", "Solventes", "Brea", "Gas licuado (descarga)", "Surtidor de gasolina"],
     modo: "Descarga y succión; solo descarga para gas licuado",
+    preguntas: [
+      ["¿Por qué se pide antiestática para combustible?", "El flujo puede acumular carga eléctrica. El alambre de cobre la conduce, siempre que la manguera quede conectada a tierra."],
+      ["¿Sirve cualquier caucho para petróleo y derivados?", "No. Los hidrocarburos hinchan y ablandan el caucho natural y el EPDM. Se usan compuestos resistentes a aceites, como el nitrilo (NBR)."],
+    ],
   },
   {
     slug: "quimicos",
@@ -264,6 +303,10 @@ export const USOS = [
     aviso: "Antes de cotizar necesitamos la concentración y la temperatura del producto. De eso depende el compuesto de caucho.",
     lista: ["Productos químicos", "Ácido sulfúrico", "ANFO (descarga)"],
     modo: "Descarga y succión; solo descarga para ANFO",
+    preguntas: [
+      ["¿Por qué preguntan la concentración?", "Un mismo ácido puede ser compatible con un caucho cuando está diluido y dañarlo cuando está concentrado. La temperatura también cambia el resultado."],
+      ["¿Qué debo enviar para cotizar?", "Nombre del producto, concentración, temperatura, presión y, si la tienes, su hoja de seguridad (SDS)."],
+    ],
   },
   {
     slug: "ventilacion",
@@ -276,6 +319,10 @@ export const USOS = [
     texto: "Mangueras aspirantes y expelentes para ventilación, aire acondicionado y aspiración de polvos y gases. También recogen viruta, aserrín y fibras textiles.",
     lista: ["Ventilación", "Ductos de aire", "Ventilación abrasiva"],
     modo: "Aspiración y expulsión",
+    preguntas: [
+      ["¿Aspirante y expelente es lo mismo que succión y descarga?", "La idea es la misma, aplicada al aire: la aspirante trabaja con vacío y la expelente empuja el aire."],
+      ["¿Qué pasa si el aire lleva partículas?", "El polvo y la viruta desgastan la pared interior. Avísanos qué arrastra el aire para elegir una de ventilación abrasiva."],
+    ],
   },
   {
     slug: "alimentos",
@@ -288,6 +335,10 @@ export const USOS = [
     texto: "Transferencia de gaseosas, jugos, lácteos, cervezas y vinos, y de productos cosméticos y farmacéuticos.",
     lista: ["Alimentos", "Vinos", "Harina", "Hielo (descarga)"],
     modo: "Descarga y succión; solo descarga para hielo",
+    preguntas: [
+      ["¿Qué debo indicar para una manguera sanitaria?", "El producto, la temperatura de trabajo y la de lavado, y cómo la limpias. Si tu auditoría exige un certificado de grado alimentario, dilo al cotizar."],
+      ["¿Sirve para sólidos como harina o hielo?", "Sí. La de harina trabaja en descarga y succión; la de hielo, en descarga."],
+    ],
   },
 ];
 
@@ -305,4 +356,22 @@ export const PARA_COTIZAR = [
   ["Temperatura y presión", "La presión de trabajo, en psi."],
   ["Descarga o succión", "O ambas, si la línea trabaja en los dos sentidos."],
   ["Extremos", "Lisos, con brida o con niple. Un plano o una foto ayuda."],
+];
+
+// Hitos publicados por el Grupo Lexacaucho en lexacaucho.com/nosotros
+export const HISTORIA = [
+  ["2013", "Entre 2013 y 2014 nace Majuflex dentro del Grupo Lexacaucho, dedicada a mangueras y juntas flexibles para minería e industria."],
+  ["2015", "Entre 2015 y 2017 se terminan dos autoclaves, de 26 y 16 metros de largo, para mangueras de succión y descarga de mineral."],
+  ["2018", "Entre 2018 y 2019 se amplía la planta de Puente Piedra para proyectos de gran tamaño."],
+  ["2021", "Entre 2021 y 2022 llega una calandria de gran formato para tela engomada y laminados."],
+];
+
+// Orientación general por familia de caucho. La elección final la confirma
+// Majuflex con el fluido, la concentración y la temperatura.
+export const COMPUESTOS = [
+  ["Caucho natural (NR)", "Abrasión: relaves, lodos, arena y agua", "Aceites, combustibles y ozono"],
+  ["EPDM", "Agua caliente, vapor, intemperie y varios químicos", "Aceites, grasas y combustibles"],
+  ["Nitrilo (NBR)", "Petróleo, combustibles, aceites y grasas", "Ozono, intemperie prolongada y cetonas"],
+  ["Neopreno (CR)", "Intemperie, agua de mar y contacto moderado con aceite", "Combustibles aromáticos y ácidos oxidantes"],
+  ["Silicona", "Temperaturas altas y bajas", "Abrasión, desgarro y vapor a presión"],
 ];
